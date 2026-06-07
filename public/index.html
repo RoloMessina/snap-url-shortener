@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snap — Acortador de URLs</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    .tabs {
+      display: flex;
+      background: #e8e8e8;
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 24px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #666;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: #111;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .form-panel { display: none; }
+    .form-panel.active { display: block; }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #111;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #444;
+      margin-bottom: 4px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #ddd;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+      margin-bottom: 14px;
+    }
+
+    input:focus { border-color: #555; }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 11px;
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 4px;
+    }
+
+    button[type="submit"]:hover { background: #333; }
+    button[type="submit"]:disabled { background: #999; cursor: not-allowed; }
+
+    .error-msg {
+      display: none;
+      background: #fff0f0;
+      border: 1px solid #fcc;
+      color: #c00;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .error-msg.visible { display: block; }
+
+    .session-msg {
+      display: none;
+      background: #fffbe6;
+      border: 1px solid #ffe58f;
+      color: #7c5800;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      margin-bottom: 16px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .session-msg.visible { display: block; }
+  </style>
+</head>
+<body>
+  <h1>⚡ Snap</h1>
+  <p class="subtitle">Acortador de URLs</p>
+
+  <div id="session-msg" class="session-msg">
+    Tu sesión expiró, volvé a iniciar sesión.
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="login">Iniciar sesión</button>
+    <button class="tab-btn" data-tab="register">Registrarse</button>
+  </div>
+
+  <div class="card">
+
+    <!-- LOGIN -->
+    <div id="panel-login" class="form-panel active">
+      <h2>Bienvenido de vuelta</h2>
+      <div id="login-error" class="error-msg"></div>
+      <form id="login-form">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" placeholder="tu@email.com" required />
+        <label for="login-password">Contraseña</label>
+        <input id="login-password" type="password" placeholder="••••••••" required />
+        <button type="submit" id="login-btn">Entrar</button>
+      </form>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="panel-register" class="form-panel">
+      <h2>Crear cuenta</h2>
+      <div id="register-error" class="error-msg"></div>
+      <form id="register-form">
+        <label for="reg-name">Nombre</label>
+        <input id="reg-name" type="text" placeholder="Tu nombre" required />
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email" placeholder="tu@email.com" required />
+        <label for="reg-password">Contraseña</label>
+        <input id="reg-password" type="password" placeholder="Mínimo 8 caracteres" required minlength="8" />
+        <button type="submit" id="register-btn">Crear cuenta</button>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>

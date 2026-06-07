@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snap — Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-email {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .btn-logout {
+      padding: 6px 14px;
+      background: transparent;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+      color: #444;
+    }
+
+    .btn-logout:hover { border-color: #999; color: #111; }
+
+    main {
+      max-width: 680px;
+      margin: 32px auto;
+      padding: 0 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 16px;
+    }
+
+    .create-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="url"] {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1.5px solid #ddd;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="url"]:focus { border-color: #555; }
+
+    .btn-primary {
+      padding: 10px 20px;
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: #333; }
+    .btn-primary:disabled { background: #999; cursor: not-allowed; }
+
+    .error-msg {
+      display: none;
+      background: #fff0f0;
+      border: 1px solid #fcc;
+      color: #c00;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .error-msg.visible { display: block; }
+
+    .url-list { list-style: none; }
+
+    .url-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .url-item:last-child { border-bottom: none; }
+
+    .url-info { flex: 1; min-width: 0; }
+
+    .url-original {
+      font-size: 0.85rem;
+      color: #666;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .url-short {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #111;
+      text-decoration: none;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .url-short:hover { text-decoration: underline; }
+
+    .btn-delete {
+      padding: 5px 12px;
+      background: transparent;
+      border: 1.5px solid #fcc;
+      color: #c00;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-delete:hover { background: #fff0f0; border-color: #f99; }
+
+    .empty-state {
+      text-align: center;
+      color: #999;
+      font-size: 0.9rem;
+      padding: 24px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo">⚡ Snap</span>
+    <div class="user-area">
+      <span class="user-email" id="user-email"></span>
+      <button class="btn-logout" id="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Acortar URL</h2>
+      <div class="create-row">
+        <input type="url" id="url-input" placeholder="https://ejemplo.com/url-muy-larga" />
+        <button class="btn-primary" id="btn-shorten">Acortar</button>
+      </div>
+      <div class="error-msg" id="create-error"></div>
+    </div>
+
+    <div class="card">
+      <h2>Tus URLs</h2>
+      <div class="error-msg" id="list-error"></div>
+      <ul class="url-list" id="url-list">
+        <li class="empty-state">Cargando...</li>
+      </ul>
+    </div>
+  </main>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
